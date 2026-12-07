@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鹿港小旅行 ｜ 12/12–12/13 兩天一夜</title>
+<meta name="description" content="2026/12/12（六）–12/13（日） 彰化鹿港兩天一夜行程表">
+<meta name="theme-color" content="#fafaf7">
+
+<!--
+  ===========================================================================
+  鹿港小旅行行程頁
+  ---------------------------------------------------------------------------
+  2026-12-07 建立。資料來源：群組訊息整理。
+
+  這是單一檔案的靜態網頁：雙擊就能看，也可以直接丟 GitHub Pages。
+  沒有資料庫、沒有外部 JS —— 要改任何內容都在這個檔裡改。
+  發佈步驟見 README.md。
+
+  視覺：米白紙底 ＋ 40px 格線、白卡片 ＋ 細框、深紅強調、襯線標題。
+  裝飾星星用本檔內嵌 SVG，不外連圖庫 —— 免授權爭議、離線也不破圖。
+
+  隱私決定（Tang 2026-12-07）：金額與民宿電話可公開；大人只顯示一個字、
+  小朋友用原本的多字暱稱；雲端 PPT 連結不放上網頁。
+  黃色「待確認」標籤＝還沒定案，定案後把該 <span> 刪掉即可。
+  ===========================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+
+<style>
+:root{
+  color-scheme: light only;
+
+  --paper:    #fafaf7;
+  --grid:     #1111110f;
+  --card:     #ffffff;
+  --sand:     #f3f3f1;
+  --line:     #d4d4d0;
+  --ink:      #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-faint:#8b8b86;
+
+  --red:      #9e1b1f;
+  --red-dark: #7a1418;
+  --red-soft: #f7e9e9;
+  --amber:    #b8763e;
+  --amber-soft:#f6ecdf;
+  --green:    #3f7a52;
+  --green-soft:#e9f2ea;
+  --blue:     #2f6090;
+  --blue-soft:#e8eff6;
+  --warn:     #8a6a00;
+  --warn-soft:#fbf3d7;
+
+  --sidebar:  250px;
+  --serif:    "Noto Serif TC", "Songti TC", Georgia, serif;
+}
+
+*{box-sizing:border-box; margin:0; padding:0}
+
+/* hidden 屬性必須贏過本檔的 .btn{display:inline-flex} 等作者樣式。
+   瀏覽器預設的 [hidden]{display:none} 優先序比 class 低，會被蓋掉
+   —— 2026-12-07 實測：存檔鈕掛著 hidden 卻仍以 display:flex 顯示。 */
+[hidden]{display:none !important}
+
+body{
+  min-height:100vh;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px);
+  background-size:40px 40px;
+  color:var(--ink);
+  font-family:"Noto Sans TC", ui-sans-serif, system-ui, -apple-system,
+              "Microsoft JhengHei", sans-serif;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+
+a{color:var(--red-dark)}
+
+.star{width:1em; height:1em; flex:0 0 auto; fill:currentColor}
+
+/* ─────────────────────────── 骨架 ─────────────────────────── */
+
+#shell{display:flex; min-height:100vh}
+
+#sidebar{
+  width:var(--sidebar); flex:0 0 var(--sidebar);
+  position:sticky; top:0; align-self:flex-start; height:100vh;
+  padding:26px 18px 18px;
+  background:var(--card);
+  border-right:1px solid var(--line);
+  display:flex; flex-direction:column; gap:18px;
+  overflow-y:auto;
+}
+
+#brand .kicker{
+  display:flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:700; letter-spacing:2.5px;
+  color:var(--red); text-transform:uppercase;
+}
+#brand .title{
+  margin-top:6px;
+  font-family:var(--serif); font-weight:900;
+  font-size:26px; line-height:1.3; letter-spacing:1px;
+}
+#brand .sub{margin-top:6px; font-size:13px; color:var(--ink-faint); line-height:1.6}
+
+#countdown{
+  padding:12px 14px;
+  background:var(--sand);
+  border:1px solid var(--line);
+  text-align:center;
+}
+#cd-num{
+  display:block;
+  font-family:var(--serif); font-weight:900; font-size:23px;
+  letter-spacing:.5px; color:var(--red);
+}
+#cd-label{font-size:12px; color:var(--ink-soft)}
+
+nav{display:flex; flex-direction:column}
+
+nav button{
+  appearance:none; border:0; border-bottom:1px solid var(--line);
+  cursor:pointer;
+  display:flex; align-items:center; gap:9px;
+  width:100%; padding:12px 6px;
+  background:transparent; color:var(--ink-soft);
+  font:inherit; font-size:15px; font-weight:500; text-align:left;
+  transition:color .14s, padding-left .14s;
+}
+nav button:first-child{border-top:1px solid var(--line)}
+nav button .star{color:var(--line); transition:color .14s, transform .18s}
+nav button:hover{color:var(--ink); padding-left:10px}
+nav button:hover .star{color:var(--amber)}
+nav button[aria-current="true"]{color:var(--red); font-weight:700}
+nav button[aria-current="true"] .star{color:var(--red); transform:rotate(72deg)}
+
+#side-foot{margin-top:auto; font-size:12px; color:var(--ink-faint); line-height:1.6}
+
+/* 手機頂欄 */
+#topbar{
+  display:none;
+  position:sticky; top:0; z-index:30;
+  align-items:center; gap:12px;
+  padding:11px 14px;
+  background:rgba(250,250,247,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+#topbar .t{
+  flex:1; min-width:0;
+  font-family:var(--serif); font-weight:700; font-size:17px;
+}
+#menu-btn{
+  appearance:none; border:1px solid var(--line); background:var(--card);
+  color:var(--ink); font:inherit; font-size:14px; font-weight:700;
+  padding:7px 13px; cursor:pointer;
+}
+#scrim{display:none}
+
+main{flex:1; min-width:0; padding:40px 40px 90px; max-width:1000px}
+
+/* ─────────────────────────── 區塊標頭 ─────────────────────────── */
+
+section[hidden]{display:none !important}
+
+.sec-head{margin-bottom:24px; padding-bottom:18px; border-bottom:2px solid var(--ink)}
+.sec-head .eyebrow{
+  display:flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:700; letter-spacing:2.5px; color:var(--red);
+}
+.sec-head h1{
+  margin-top:8px;
+  font-family:var(--serif); font-weight:900;
+  font-size:34px; line-height:1.3; letter-spacing:1px;
+}
+.sec-head p{margin-top:8px; color:var(--ink-soft); font-size:15px}
+
+/* ─────────────────────────── 卡片 ─────────────────────────── */
+
+.cards{display:flex; flex-direction:column; gap:16px}
+
+.card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:20px 22px;
+  box-shadow:3px 3px 0 #1111110a;
+}
+.card > h2{
+  font-family:var(--serif); font-weight:700;
+  font-size:19px; letter-spacing:.5px; line-height:1.45;
+  display:flex; align-items:baseline; gap:9px; flex-wrap:wrap;
+}
+.card > h2 .star{color:var(--amber); align-self:center}
+.card .when{
+  font-family:var(--serif); font-size:15px; font-weight:700;
+  color:var(--red); font-variant-numeric:tabular-nums;
+}
+.card p{
+  margin-top:10px; color:var(--ink-soft); font-size:15px;
+  /* 長串中文人名（含全角括號與頓號）在 390px 下會撐破容器 3px，
+     2026-12-07 實測：分車頁的「大人：…／小朋友：…」那段 scrollWidth 323 > clientWidth 320。 */
+  overflow-wrap:anywhere;
+}
+.card p strong{color:var(--ink); font-weight:700}
+
+.card.hero{background:var(--sand)}
+.card.dark{background:var(--ink); border-color:var(--ink); color:#f5f5f2}
+.card.dark > h2 .star{color:var(--amber)}
+.card.dark p{color:#d8d8d2}
+.card.dark p strong{color:#fff}
+.card.dark .note{background:#ffffff14; color:#e6e6e0}
+
+.rule{border-left:4px solid var(--line)}
+.rule.food{border-left-color:var(--amber)}
+.rule.spot{border-left-color:var(--green)}
+.rule.stay{border-left-color:var(--blue)}
+.rule.money{border-left-color:var(--red)}
+.rule.warn{border-left-color:var(--warn)}
+
+/* 標籤 */
+.tag{
+  display:inline-block; padding:2px 9px;
+  font-size:12px; font-weight:700; letter-spacing:.6px;
+  border:1px solid currentColor; border-radius:2px;
+  white-space:nowrap;
+}
+.tag.food {color:#8a5420; background:var(--amber-soft)}
+.tag.spot {color:var(--green); background:var(--green-soft)}
+.tag.stay {color:var(--blue);  background:var(--blue-soft)}
+.tag.warn {color:var(--warn);  background:var(--warn-soft)}
+
+/* 連結與按鈕 */
+.links{display:flex; flex-wrap:wrap; gap:9px; margin-top:14px}
+.btn{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 14px;
+  background:var(--card); color:var(--ink);
+  border:1px solid var(--ink); border-radius:2px;
+  font:inherit; font-size:14px; font-weight:700; text-decoration:none;
+  box-shadow:2px 2px 0 var(--ink);
+  cursor:pointer;
+  transition:transform .12s, box-shadow .12s, background .12s;
+}
+.btn .star{color:var(--amber)}
+.btn:hover{background:var(--sand); transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(1px,1px); box-shadow:1px 1px 0 var(--ink)}
+
+/* 備註 */
+.note{
+  margin-top:14px; padding:11px 14px;
+  background:var(--sand);
+  border-left:3px solid var(--line);
+  font-size:14px; color:var(--ink-soft);
+}
+.note.warn{background:var(--warn-soft); border-left-color:var(--warn); color:#6b5300}
+.note b{color:inherit; font-weight:700}
+
+/* 時間軸 */
+.tl{margin-top:8px; position:relative; padding-left:28px}
+.tl::before{
+  content:""; position:absolute; left:8px; top:10px; bottom:10px;
+  width:1px; background:var(--line);
+}
+.tl .row{position:relative; padding:8px 0; display:flex; gap:14px; align-items:baseline}
+.tl .row::before{
+  content:""; position:absolute; left:-24px; top:18px;
+  width:9px; height:9px; background:var(--card);
+  border:2px solid var(--amber); border-radius:50%;
+}
+.tl .row.key::before{background:var(--red); border-color:var(--red)}
+.tl .row .t{
+  flex:0 0 56px;
+  font-family:var(--serif); font-size:14px; font-weight:700;
+  color:var(--red); font-variant-numeric:tabular-nums;
+}
+.tl .row .w{font-size:15px; color:var(--ink-soft)}
+.tl .row .w strong{color:var(--ink)}
+
+/* 名單 */
+.people{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; align-items:center}
+.chip{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:38px; height:38px; padding:0 13px;
+  background:var(--card); border:1px solid var(--line); border-radius:50px;
+  font-family:var(--serif); font-size:17px; font-weight:700; color:var(--ink);
+}
+.chip.kid   {background:var(--amber-soft); border-color:var(--amber); color:#8a5420}
+.chip.paid  {background:var(--green-soft); border-color:var(--green); color:var(--green)}
+.chip.unpaid{background:var(--warn-soft);  border-color:var(--warn);  color:var(--warn)}
+.chip.driver{background:var(--ink); border-color:var(--ink); color:#fff}
+.legend{font-size:13px; color:var(--ink-faint)}
+
+/* 表格 */
+table{width:100%; border-collapse:collapse; margin-top:14px; font-size:15px}
+th,td{padding:10px 10px; text-align:left; border-bottom:1px solid var(--line)}
+th{
+  font-size:12px; color:var(--ink-faint); font-weight:700; letter-spacing:1px;
+  white-space:nowrap; vertical-align:top;
+}
+td{color:var(--ink-soft)}
+td strong{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+tr.total td{border-top:2px solid var(--ink); border-bottom:0; padding-top:12px}
+
+/* 設備 */
+.pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.pill{
+  padding:5px 12px;
+  background:var(--sand); border:1px solid var(--line); border-radius:2px;
+  font-size:14px; color:var(--ink-soft);
+}
+
+/* ─────────────────────────── 手機 ─────────────────────────── */
+
+@media (max-width:860px){
+  #topbar{display:flex}
+  main{padding:22px 16px 76px}
+  .sec-head h1{font-size:26px}
+  .card{padding:17px 18px}
+
+  #sidebar{
+    position:fixed; top:0; left:0; z-index:40;
+    width:272px; flex-basis:272px; height:100vh;
+    transform:translateX(-102%);
+    transition:transform .22s ease;
+    box-shadow:0 0 40px #1111112e;
+  }
+  body.nav-open #sidebar{transform:none}
+  body.nav-open #scrim{display:block; position:fixed; inset:0; z-index:35; background:#1a1a1a66}
+}
+</style>
+</head>
+<body>
+
+<!-- 星星圖形：全頁共用，不外連圖庫 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s" viewBox="0 0 24 24">
+    <path d="M12 1.6l3.1 6.9 7.5.8-5.6 5 1.6 7.4L12 18l-6.6 3.7 1.6-7.4-5.6-5 7.5-.8z"/>
+  </symbol>
+</svg>
+
+<div id="topbar">
+  <button id="menu-btn" type="button" aria-label="開啟選單">☰ 選單</button>
+  <span class="t" id="topbar-title">鹿港小旅行</span>
+</div>
+
+<div id="shell">
+
+  <aside id="sidebar">
+    <div id="brand">
+      <div class="kicker"><svg class="star"><use href="#s"/></svg> 2026 冬 ・ 彰化</div>
+      <div class="title">鹿港小旅行</div>
+      <div class="sub">12/12（六）– 12/13（日）<br>兩天一夜 ・ 8 大 2 小</div>
+    </div>
+
+    <div id="countdown" aria-live="polite">
+      <span id="cd-num">—</span>
+      <span id="cd-label">距離集合</span>
+    </div>
+
+
+    <nav id="nav" aria-label="章節"></nav>
+
+    <div id="side-foot">
+      最後更新 2026/12/07<br>
+      有錯或要改的跟 湯 說
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- ════════════════════ 總覽 ════════════════════ -->
+    <section id="overview">
+      <div class="sec-head">
+        <div class="eyebrow"><svg class="star"><use href="#s"/></svg> OVERVIEW</div>
+        <h1>總覽</h1>
+        <p>一頁看完兩天。細節點左邊選單。</p>
+      </div>
+
+      <div class="cards">
+        <div class="card hero rule food">
+          <h2><svg class="star"><use href="#s"/></svg>集合 <span class="when">12/12 ・ 12:00</span></h2>
+          <p><strong>3翊咖啡館</strong>　12:00 集合，順便吃午餐。<br>
+             開車、搭車的各自抓好出發時間。</p>
+          <div class="links">
+            <a class="btn" href="https://www.facebook.com/San.Yi.Coffee/" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>3翊咖啡館 FB</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Day 1 ・ 12/12（六）</h2>
+          <div class="tl">
+            <div class="row key"><span class="t">12:00</span><span class="w">午餐＋集合　<strong>3翊咖啡館</strong></span></div>
+            <div class="row"><span class="t">下午</span><span class="w">景點　<strong>鹿港老街</strong></span></div>
+            <div class="row"><span class="t">14:50</span><span class="w">民宿小編傳門鎖密碼</span></div>
+            <div class="row key"><span class="t">15:00</span><span class="w">入住　<strong>嘿呀民宿</strong>（自助入住，無提早）</span></div>
+            <div class="row key"><span class="t">18:30</span><span class="w">晚餐　<strong>海味珍活海鮮</strong>（已訂位）</span></div>
+            <div class="row"><span class="t">晚上</span><span class="w">民宿：KTV、麻將、Switch、60吋電視（室內禁菸禁烤肉）</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Day 2 ・ 12/13（日）</h2>
+          <div class="tl">
+            <div class="row"><span class="t">早餐</span><span class="w">兩間二選一　<span class="tag warn">待確認</span></span></div>
+            <div class="row key"><span class="t">11:00</span><span class="w"><strong>退房</strong>（不可加時，超過半小時收 500）</span></div>
+            <div class="row"><span class="t">下午</span><span class="w">觀光工廠：卷木森活館 → 緞帶王 → 臺灣玻璃館</span></div>
+          </div>
+        </div>
+
+        <div class="card dark">
+          <h2><svg class="star"><use href="#s"/></svg>先記住這三件事</h2>
+          <p>
+            一、<strong>帶身分證件</strong>，入住要登記核對。<br>
+            二、<strong>卡式瓦斯罐要自己買</strong>，民宿只提供卡式爐、不附瓦斯罐。<br>
+            三、<strong>民宿不含早餐</strong>，兩天的早餐都要自己張羅。
+          </p>
+        </div>
+
+        <div class="card rule spot">
+          <h2>週六報告 PPT</h2>
+          <p>自己的 PPT 自己準備好，<strong>上傳到雲端資料夾</strong>（連結在群組裡）。<br>
+             <strong>不可以偷看別人的。</strong></p>
+          <div class="note">筆電：<b>湯</b> 負責帶。</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════ Day 1 ════════════════════ -->
+    <section id="day1" hidden>
+      <div class="sec-head">
+        <div class="eyebrow"><svg class="star"><use href="#s"/></svg> DAY 1 ・ 12/12 SAT</div>
+        <h1>第一天</h1>
+        <p>集合 → 老街 → 入住 → 海鮮 → 民宿玩到睡。</p>
+      </div>
+
+      <div class="cards">
+        <div class="card rule food">
+          <h2>午餐＋集合 <span class="when">12:00</span> <span class="tag food">午餐</span></h2>
+          <p><strong>3翊咖啡館</strong><br>12:00 在這裡集合。開車、搭車的自己抓出發時間。</p>
+          <div class="links">
+            <a class="btn" href="https://www.facebook.com/San.Yi.Coffee/" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>看 FB 粉絲頁</a>
+          </div>
+        </div>
+
+        <div class="card rule spot">
+          <h2>鹿港老街 <span class="when">下午</span> <span class="tag spot">景點</span></h2>
+          <p>吃飽直接去逛。麵茶、蝦猴、玉珍齋、天后宮一帶都在走路範圍內。</p>
+          <div class="note">幾點去、逛多久還沒定 <span class="tag warn">待確認</span></div>
+        </div>
+
+        <div class="card rule stay">
+          <h2>入住 嘿呀民宿 <span class="when">15:00</span> <span class="tag stay">住宿</span></h2>
+          <p><strong>自助式入住。</strong>當天下午 <strong>14:50</strong> 小編會給一組密碼，自己開鎖進去。<br>
+             進去後先<strong>檢查環境與設備</strong>，確認沒問題再匯尾款給小編。</p>
+          <div class="note warn"><b>無法提早入住</b>，15:00 才會給入住資訊。入住要<b>出示身分證件</b>登記核對。</div>
+          <div class="links">
+            <a class="btn" href="https://maps.app.goo.gl/gATkaruJSfwKnReA7" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>民宿地圖</a>
+          </div>
+        </div>
+
+        <div class="card rule food">
+          <h2>海味珍活海鮮 <span class="when">18:30</span> <span class="tag food">晚餐</span></h2>
+          <p>晚餐在這裡吃。<strong>已訂位 18:30</strong>。</p>
+          <div class="links">
+            <a class="btn" href="https://maps.app.goo.gl/NvTSRPW3t1rQD9wW8" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>餐廳地圖</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>晚上在民宿</h2>
+          <div class="pills">
+            <span class="pill">60吋電視</span><span class="pill">第四台</span>
+            <span class="pill">歡唱 KTV</span><span class="pill">SWITCH</span>
+            <span class="pill">麻將桌</span><span class="pill">200M WiFi</span>
+          </div>
+          <div class="note">想煮宵夜的話，<b>卡式瓦斯罐要先買</b>——民宿只提供卡式爐、不附瓦斯罐，
+            鍋碗瓢盆可以用，用完要自己收拾清洗。</div>
+          <div class="note warn"><b>室內禁菸、禁酗酒、禁烤肉</b>；遊戲球與腳踏車只能在戶外玩。
+            完整規定看「住宿」那一頁。</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════ Day 2 ════════════════════ -->
+    <section id="day2" hidden>
+      <div class="sec-head">
+        <div class="eyebrow"><svg class="star"><use href="#s"/></svg> DAY 2 ・ 12/13 SUN</div>
+        <h1>第二天</h1>
+        <p>早餐 → 11:00 退房 → 三間觀光工廠。</p>
+      </div>
+
+      <div class="cards">
+        <div class="card rule warn">
+          <h2>早餐 <span class="tag warn">二選一 ・ 待確認</span></h2>
+          <p><strong>方案 A</strong>　先<strong>預購</strong>這間麵包，帶回民宿吃。<br>
+             <strong>方案 B</strong>　出去吃，<strong>需要電話預約</strong>。</p>
+          <div class="links">
+            <a class="btn" href="https://www.facebook.com/profile.php?id=61550843430018" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>方案 A：麵包店 FB</a>
+            <a class="btn" href="https://maps.app.goo.gl/vXJXbgkiQTmJtx3UA" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>方案 B：早餐店地圖</a>
+          </div>
+          <div class="note warn">兩個方案都要<b>事先訂／事先約</b>：要決定走哪個、誰負責打電話。</div>
+        </div>
+
+        <div class="card rule stay">
+          <h2>退房 <span class="when">11:00</span> <span class="tag stay">住宿</span></h2>
+          <p><strong>11:00 前</strong>退房，<strong>不能加時延長</strong>，超過半小時收 500 元。<br>
+             退房後民宿會檢查打掃，沒問題押金 5,000 退回指定帳戶。</p>
+        </div>
+
+        <div class="card rule spot">
+          <h2><svg class="star"><use href="#s"/></svg>觀光工廠三選 <span class="tag spot">景點</span></h2>
+          <p>三間都在<strong>彰濱工業區</strong>，彼此很近。<strong>不一定要三間都去</strong> ——
+             下面三張卡片有時間、門票、要不要預約，大家看完決定要去哪幾間。</p>
+          <div class="links">
+            <a class="btn" href="https://maps.app.goo.gl/MESoBo7uVEvXo6cK8?g_st=ic" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>車子停這裡</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>① 卷木森活館 <span class="tag food">要門票</span></h2>
+          <table>
+            <tr><th>週日時間</th><td><strong>09:00 – 17:00</strong>（週四公休，12/13 週日正常開）</td></tr>
+            <tr><th>門票</th><td><strong>要收費，金額未確認</strong>。官方頁面只寫「詳情請上官網查詢」；
+                網路上查到全票 150 元、可全額抵消費，但那是 2024 年的部落格，<strong>不是官方資料</strong>。
+                在意金額的話當天前打電話問。</td></tr>
+            <tr><th>預約</th><td>官方頁面沒寫要預約。查不到個人要不要預約的官方說法。</td></tr>
+            <tr><th>DIY</th><td>木片拼板類（陀螺、小木馬、存錢筒等），網路資料約 120–360 元／件，
+                製作 10–30 分鐘。<strong>官方未列清單</strong>。</td></tr>
+            <tr><th>地址電話</th><td>彰化縣鹿港鎮工業東三路 6 號　04-7812018</td></tr>
+          </table>
+          <div class="links">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%B7%E6%9C%A8%E6%A3%AE%E6%B4%BB%E9%A4%A8%20%E5%BD%B0%E5%8C%96%E7%B8%A3%E9%B9%BF%E6%B8%AF%E9%8E%AE%E5%B7%A5%E6%A5%AD%E6%9D%B1%E4%B8%89%E8%B7%AF6%E8%99%9F" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>地圖</a>
+            <a class="btn" href="tel:047812018"><svg class="star"><use href="#s"/></svg>打電話問票價</a>
+            <a class="btn" href="https://www.facebook.com/JWood.tw/" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>FB 粉絲頁</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>② 緞帶王觀光工廠 <span class="tag spot">免費</span> <span class="tag warn">時間／預約 說法不一</span></h2>
+          <table>
+            <tr><th>週日時間</th><td><strong>兩個來源寫的不一樣</strong>：彰化縣旅遊資訊網寫 <strong>9:00–18:00</strong>，
+                另一份 2026-09-22 的官方公函寫 <strong>9:30–18:00、全年無休</strong>。
+                <strong>抓 9:30 比較保險。</strong></td></tr>
+            <tr><th>門票</th><td><strong>免費入園</strong>（官方公函）。基礎 DIY 免費。</td></tr>
+            <tr><th>預約</th><td><strong>這點兩邊也不一樣</strong>：彰化縣旅遊資訊網寫「請事先預約參觀時間」，
+                官方公函寫 20 人以上團體才需預約。我們 10 人，<strong>建議當天前先打一通確認</strong>。</td></tr>
+            <tr><th>DIY</th><td>基礎款免費；進階款型錄約 55–280 元／件（官方附件）。</td></tr>
+            <tr><th>地址電話</th><td>彰化縣鹿港鎮鹿工路 15 號　04-7813366（也是預約專線）</td></tr>
+          </table>
+          <div class="links">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E7%B7%9E%E5%B8%B6%E7%8E%8B%E8%A7%80%E5%85%89%E5%B7%A5%E5%BB%A0%20%E5%BD%B0%E5%8C%96%E7%B8%A3%E9%B9%BF%E6%B8%AF%E9%8E%AE%E9%B9%BF%E5%B7%A5%E8%B7%AF15%E8%99%9F" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>地圖</a>
+            <a class="btn" href="tel:047813366"><svg class="star"><use href="#s"/></svg>打電話確認</a>
+            <a class="btn" href="https://www.facebook.com/Ribbon888/" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>FB 粉絲頁</a>
+          </div>
+          <div class="note warn">官網 <code>ribbon888.com</code> 2026-12-07 當下連不上（回 403），
+            所以上面兩處衝突<b>沒有辦法用官網定案</b>。</div>
+        </div>
+
+        <div class="card">
+          <h2>③ 臺灣玻璃館 <span class="tag spot">免費入館</span> <span class="tag stay">官網已確認</span></h2>
+          <table>
+            <tr><th>週日時間</th><td><strong>08:00 – 18:00</strong>（冬季 11–3 月的假日時段，12/13 適用）</td></tr>
+            <tr><th>門票</th><td><strong>入館免費</strong>。「黃金隧道」體驗另外收 <strong>150 元／份</strong>（官網課程預約頁現價；
+                有些舊部落格寫 199，以官網為準）。</td></tr>
+            <tr><th>預約</th><td><strong>我們不用預約</strong> —— 官網寫 20 人以上團體才需 3 日前預約。</td></tr>
+            <tr><th>DIY</th><td>馬賽克杯墊、彩繪玻璃馬克杯、彩繪玻璃風鈴各 200 元／份；另有口吹玻璃課程。</td></tr>
+            <tr><th>順便看</th><td>隔壁有<strong>玻璃媽祖廟</strong>，平日 8:00–20:00、假日 8:00–21:00，燈光都到 21:00。</td></tr>
+            <tr><th>地址電話</th><td>彰化縣鹿港鎮鹿工南四路 30 號　04-7811299</td></tr>
+          </table>
+          <div class="links">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E7%81%A3%E7%8E%BB%E7%92%83%E9%A4%A8%20%E5%BD%B0%E5%8C%96%E7%B8%A3%E9%B9%BF%E6%B8%AF%E9%8E%AE%E9%B9%BF%E5%B7%A5%E5%8D%97%E5%9B%9B%E8%B7%AF30%E8%99%9F" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>地圖</a>
+            <a class="btn" href="tel:047811299"><svg class="star"><use href="#s"/></svg>打電話</a>
+            <a class="btn" href="https://www.timingjump.com.tw/opening-attention" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>官網開館時間</a>
+          </div>
+        </div>
+
+        <div class="card rule warn">
+          <h2>這幾件還沒定 <span class="tag warn">待確認</span></h2>
+          <p>要去哪幾間、什麼順序、午餐在哪吃、幾點散場回家。<br>
+             三間裡<strong>只有臺灣玻璃館的資料是官網一手確認的</strong>；
+             卷木森活館的票價與緞帶王的開門時間、要不要預約都還有疑義（見各卡片的說明）。</p>
+          <div class="note">資料查於 <b>2026-12-07</b>。完整查證記錄與每一欄的來源網址在
+            <code>.claude/reports/20261207-觀光工廠查證.md</code>。
+            地圖按鈕是用「名稱＋地址」開 Google Maps 搜尋，不是店家短網址。</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ════════════════════ 住宿 ════════════════════ -->
+    <section id="stay" hidden>
+      <div class="sec-head">
+        <div class="eyebrow"><svg class="star"><use href="#s"/></svg> STAY</div>
+        <h1>嘿呀民宿</h1>
+        <p>12/12–12/13 兩天一夜，整棟包棟、自助入住。<br>
+           下面「住客須知」是民宿官方公告的原文整理，<strong>罰款條款不少，出發前掃一遍</strong>。</p>
+      </div>
+
+      <div class="cards">
+        <div class="card rule stay">
+          <h2><svg class="star"><use href="#s"/></svg>地址與聯絡</h2>
+          <table>
+            <tr><th>地址</th><td>彰化縣鹿港鎮東崎里彰鹿路五段 274 巷 276 號</td></tr>
+            <tr><th>聯絡</th><td>0930-647-998　何小姐</td></tr>
+            <tr><th>房型</th><td>兩間雙人 ＋ 兩間四人（包棟，依訂房人數開放房間）</td></tr>
+          </table>
+          <div class="links">
+            <a class="btn" href="https://maps.app.goo.gl/gATkaruJSfwKnReA7" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>開地圖導航</a>
+            <a class="btn" href="tel:0930647998"><svg class="star"><use href="#s"/></svg>打電話</a>
+          </div>
+        </div>
+
+        <div class="card dark">
+          <h2><svg class="star"><use href="#s"/></svg>最容易踩雷的六件事</h2>
+          <p>
+            一、<strong>室內全面禁菸</strong>（也禁檳榔、明火）。被驗出室內有殘留煙味要賠兩天平日包棟價。<br>
+            二、<strong>室內禁烤肉</strong>。要烤請到前方戶外烤肉區，食材、木炭、烤肉網都要自備。<br>
+            三、<strong>廚房只有卡式爐，瓦斯罐要自己買</strong>；禁止自己帶快速爐進來。<br>
+            四、<strong>不要帶高功率家電</strong>（電烤盤、氣炸鍋、小冰箱、電磁爐）會跳電，充電器除外。<br>
+            五、<strong>遊戲球、腳踏車、滑板車只能在戶外玩</strong>，不能進室內。<br>
+            六、<strong>擦澡巾與小毛巾不可以當腳踏墊</strong>，這樣做視同購買。
+          </p>
+        </div>
+
+        <div class="card rule stay">
+          <h2>入住 ・ 退房</h2>
+          <table>
+            <tr><th>15:00</th><td>當天下午傳送入住資訊，<strong>無提供提早入住</strong></td></tr>
+            <tr><th>當日 24:00</th><td>若聯絡不到你，<strong>視同臨時退訂，房間不保留、訂金沒收</strong></td></tr>
+            <tr><th>入住時</th><td><strong>出示身分證件</strong>登記核對；無法單獨接待未滿 18 歲旅客。<br>
+                尾款若還沒付，<strong>入住時結清</strong></td></tr>
+            <tr><th>押金</th><td>入住當天另付押金，退房檢查打掃完畢後<strong>轉帳退回指定帳戶</strong>；
+                如遇惡意破壞房內清潔或設備則不退還</td></tr>
+            <tr><th>11:00</th><td>隔天早上 11:00 前退房，房務人員 11:00 準時進入。<br>
+                <strong>無加時、無延長</strong>，超過半小時酌收 500 元誤餐費</td></tr>
+            <tr><th>退房時</th><td>記得<strong>歸還磁扣與遙控器</strong>、關冷氣與電燈。<br>
+                管家有固定上班時間，<strong>可以先走不用等檢查</strong></td></tr>
+          </table>
+          <div class="note warn">超過包棟人數要事先告知民宿安排床位，<b>不提供訪客進入</b>，
+            違規每多一人收 500 元。如需併床請事先告知。</div>
+        </div>
+
+        <div class="card">
+          <h2><svg class="star"><use href="#s"/></svg>設備提供</h2>
+          <table>
+            <tr><th>玩的</th><td>60吋液晶電視、第四台、SWITCH、麻將桌、KTV、遊戲球、烤肉架</td></tr>
+            <tr><th>房間</th><td>冷氣、全新寢具、飯店級天絲羽被、天絲絨枕、遙控器門禁</td></tr>
+            <tr><th>盥洗</th><td>牙刷、牙膏、洗髮乳、沐浴乳、浴巾、擦澡巾、小毛巾、沙龍級吹風機</td></tr>
+            <tr><th>吃喝</th><td>賀眾牌飲水機、冰箱內飲料、咖啡包、茶包、小點心</td></tr>
+            <tr><th>網路</th><td>200M 光纖無線網路（<strong>需自備電腦</strong>）</td></tr>
+            <tr><th>廚房</th><td>鍋碗瓢盆可用，<strong>僅提供卡式瓦斯爐</strong>（<strong>瓦斯罐需自備</strong>）</td></tr>
+          </table>
+          <div class="note"><b>這些不用帶</b>：浴巾、毛巾、牙刷牙膏、洗沐用品、吹風機。<br>
+            <b>這些要自己帶</b>：卡式瓦斯罐、烤肉食材與木炭烤肉網、筆電（湯）。</div>
+          <div class="note warn"><b>民宿是單純住宿、不含早餐。</b><br>
+            <b>戲水池 12 月不開放</b>（只在 4–10 月提供，且需事先告知）。<br>
+            麻將若遺失一枚要照價賠償或自己買回來還民宿。</div>
+        </div>
+
+        <div class="card rule warn">
+          <h2>住客須知 ・ 罰款條款</h2>
+          <table>
+            <tr><th>室內菸味</th><td><strong>賠償兩天平日包棟價 12,800 × 2 ＝ 25,600 元</strong><br>
+                室內全面不得抽菸、嚼檳榔、嚴禁明火與毒品。要抽請移駕戶外。</td></tr>
+            <tr><th>帶寵物</th><td>酌收 <strong>5,000 元</strong>清潔費（導盲犬、工作犬除外）。
+                不遵守者民宿有權拒絕入住並退回訂金。</td></tr>
+            <tr><th>烤肉區沒清乾淨</th><td>酌收 <strong>5,000 元</strong>清潔費。
+                使用時間 <strong>16:00–24:00</strong>，24:00 前要清潔整理完畢、恢復原狀。</td></tr>
+            <tr><th>廚房沒收拾</th><td>破壞廚房環境酌收 <strong>5,000 元</strong>清潔費。
+                用完要稍作收拾清洗、垃圾分類。</td></tr>
+            <tr><th>床單髒污</th><td>尿床、血漬、嘔吐物、檳榔汁 → 清潔費 <strong>5,000 元</strong>。<br>
+                <strong>嚴禁丟水球、蛋糕、奶油、刮鬍泡。</strong></td></tr>
+            <tr><th>設備毀損</th><td>牆面皆為手工製作，裝潢、家具與設備毀損或遺失<strong>照價賠償</strong>。</td></tr>
+            <tr><th>多帶人</th><td>每多一人 <strong>500 元</strong>，且不提供訪客進入。</td></tr>
+            <tr><th>超時退房</th><td>超過 11:00 半小時酌收 <strong>500 元</strong>誤餐費。</td></tr>
+          </table>
+          <div class="note warn">屋內<b>嚴禁轟趴、吸毒、酗酒、聚賭等違法行為</b>；
+            室內也嚴禁抽菸、酗酒、烤肉。</div>
+        </div>
+
+        <div class="card">
+          <h2>安全與環境提醒</h2>
+          <table>
+            <tr><th>小孩</th><td>室內活動與室外草皮遊戲<strong>都要大人陪同</strong>；
+                請勿讓兒童單獨留在戶外或戲水池區域。</td></tr>
+            <tr><th>地板</th><td>室內是<strong>大理石磁磚</strong>，在草皮或戲水後進室內請擦乾身體與腳底，小心滑倒。</td></tr>
+            <tr><th>蚊蟲</th><td>鄉下壁虎、螞蟻、蚊蟲較多無法完全去除，<strong>請自備防蚊</strong>。</td></tr>
+            <tr><th>隱翅蟲</th><td>夏秋為好發季節。遇到<strong>用口輕輕吹走</strong>，
+                <strong>切忌拍打或壓碎蟲體</strong>。</td></tr>
+            <tr><th>草皮</th><td>室外草坪擺飾只是輕放沒固定，<strong>請勿推倒或移動</strong>；
+                請勿亂丟菸蒂、禁止施放煙火。</td></tr>
+            <tr><th>貴重物品</th><td>請自行妥善保管，遺失恕不負責。</td></tr>
+            <tr><th>攝影機</th><td>公共區域皆設有攝影機（民宿承諾無糾紛時不會開放觀看）。</td></tr>
+            <tr><th>垃圾</th><td>請分類。</td></tr>
+          </table>
+          <div class="note">住宿期間的人身安全（打架鬥毆、醉後事故、生理疾病等）民宿不承擔責任；
+            若因噪音或觸法行為產生的法律責任與罰單由房客自負。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════ 分車 ════════════════════ -->
+    <section id="cars" hidden>
+      <div class="sec-head">
+        <div class="eyebrow"><svg class="star"><use href="#s"/></svg> CARS</div>
+        <h1>分車</h1>
+        <p>黑底 ＝ 司機、橘色 ＝ 小朋友。</p>
+      </div>
+
+
+      <div class="cards">
+        <div class="card">
+          <h2>第 1 台 <span class="tag stay">5 人</span></h2>
+          <div class="people">
+            <span class="chip driver">賴</span><span class="chip">湯</span>
+            <span class="chip">均</span><span class="chip">晴</span><span class="chip">君</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>第 2 台 <span class="tag stay">3 人</span></h2>
+          <div class="people">
+            <span class="chip driver">芝</span><span class="chip">涵</span>
+            <span class="chip kid">地瓜葉</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>第 3 台 <span class="tag stay">2 人</span></h2>
+          <div class="people">
+            <span class="chip driver">芬</span><span class="chip kid">崽崽</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards" style="margin-top:16px">
+        <div class="card hero">
+          <h2>總人數 <span class="tag stay">8 大 2 小 ・ 共 10 人</span></h2>
+          <table>
+            <tr><th>大人 8</th><td>賴、湯、均、晴、芝、君、涵、芬</td></tr>
+            <tr><th>小朋友 2</th><td>地瓜葉（芝的小孩）<br>崽崽（芬的小孩）</td></tr>
+          </table>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ════════════════════ 連結 ════════════════════ -->
+    <section id="links" hidden>
+      <div class="sec-head">
+        <div class="eyebrow"><svg class="star"><use href="#s"/></svg> LINKS</div>
+        <h1>所有連結</h1>
+        <p>一口氣全部在這裡。</p>
+      </div>
+
+      <div class="cards">
+        <div class="card rule food">
+          <h2>吃的</h2>
+          <div class="links">
+            <a class="btn" href="https://www.facebook.com/San.Yi.Coffee/" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>3翊咖啡館（午餐・集合）</a>
+            <a class="btn" href="https://maps.app.goo.gl/NvTSRPW3t1rQD9wW8" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>海味珍活海鮮（晚餐 18:30）</a>
+            <a class="btn" href="https://www.facebook.com/profile.php?id=61550843430018" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>麵包店（早餐 A・需預購）</a>
+            <a class="btn" href="https://maps.app.goo.gl/vXJXbgkiQTmJtx3UA" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>早餐店（早餐 B・需電話預約）</a>
+          </div>
+        </div>
+
+        <div class="card rule stay">
+          <h2>住與停車</h2>
+          <div class="links">
+            <a class="btn" href="https://maps.app.goo.gl/gATkaruJSfwKnReA7" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>嘿呀民宿</a>
+            <a class="btn" href="https://maps.app.goo.gl/MESoBo7uVEvXo6cK8?g_st=ic" target="_blank" rel="noopener">
+              <svg class="star"><use href="#s"/></svg>觀光工廠停車場</a>
+            <a class="btn" href="tel:0930647998">
+              <svg class="star"><use href="#s"/></svg>民宿 0930-647-998（何小姐）</a>
+          </div>
+        </div>
+
+        <div class="card dark">
+          <h2><svg class="star"><use href="#s"/></svg>週六報告 PPT</h2>
+          <p>雲端資料夾連結<strong>不放在這個網頁上</strong>（這頁是公開的）。<br>
+             請到群組裡拿連結，把自己的 PPT 上傳上去。<strong>不可以偷看。</strong></p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<div id="scrim"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ───────── 章節切換 ───────── */
+
+  var SECTIONS = [
+    { id:"overview", label:"總覽" },
+    { id:"day1",     label:"Day 1 ・ 12/12" },
+    { id:"day2",     label:"Day 2 ・ 12/13" },
+    { id:"stay",     label:"住宿" },
+    { id:"cars",     label:"分車" },
+    { id:"links",    label:"所有連結" }
+  ];
+
+  var nav = document.getElementById("nav");
+  var topbarTitle = document.getElementById("topbar-title");
+
+  SECTIONS.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.dataset.target = s.id;
+    b.innerHTML = '<svg class="star"><use href="#s"/></svg><span class="lbl"></span>';
+    b.querySelector(".lbl").textContent = s.label;
+    b.addEventListener("click", function () { go(s.id, true); });
+    nav.appendChild(b);
+  });
+
+  function go(id, closeNav) {
+    var hit = null;
+    SECTIONS.forEach(function (s) { if (s.id === id) { hit = s; } });
+    if (!hit) { hit = SECTIONS[0]; }
+
+    SECTIONS.forEach(function (s) {
+      var sec = document.getElementById(s.id);
+      if (sec) { sec.hidden = (s.id !== hit.id); }
+    });
+    Array.prototype.forEach.call(nav.children, function (b) {
+      if (b.dataset.target === hit.id) { b.setAttribute("aria-current", "true"); }
+      else { b.removeAttribute("aria-current"); }
+    });
+    topbarTitle.textContent = hit.label;
+
+    if (location.hash.slice(1) !== hit.id) {
+      try { history.replaceState(null, "", "#" + hit.id); }
+      catch (e) { location.hash = hit.id; }
+    }
+    if (closeNav) { document.body.classList.remove("nav-open"); }
+    window.scrollTo(0, 0);
+  }
+
+  go(location.hash.slice(1) || SECTIONS[0].id, false);
+  window.addEventListener("hashchange", function () { go(location.hash.slice(1), true); });
+
+  /* ───────── 手機選單 ───────── */
+
+  document.getElementById("menu-btn").addEventListener("click", function () {
+    document.body.classList.toggle("nav-open");
+  });
+  document.getElementById("scrim").addEventListener("click", function () {
+    document.body.classList.remove("nav-open");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { document.body.classList.remove("nav-open"); }
+  });
+
+  /* ───────── 倒數到集合時間 ───────── */
+
+  var MEET = new Date("2026-12-12T12:00:00+08:00").getTime();
+  var num = document.getElementById("cd-num");
+  var label = document.getElementById("cd-label");
+
+  function tick() {
+    var diff = MEET - Date.now();
+    if (diff <= 0) {
+      num.textContent = "出發囉";
+      label.textContent = "玩得開心";
+      return;
+    }
+    var mins = Math.floor(diff / 60000);
+    var days = Math.floor(mins / 1440);
+    var hours = Math.floor((mins % 1440) / 60);
+    if (days >= 1) {
+      num.textContent = "還有 " + days + " 天";
+      label.textContent = "12/12（六）12:00 集合";
+    } else {
+      num.textContent = hours + " 小時 " + (mins % 60) + " 分";
+      label.textContent = "到 3翊咖啡館集合";
+    }
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>

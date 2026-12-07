@@ -1,0 +1,6 @@
+# Windows / 編輯器
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak-*
+*.tmp
